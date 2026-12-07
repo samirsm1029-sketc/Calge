@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "A clean minimal calculator with a secret expression that unlocks private one-to-one messaging powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

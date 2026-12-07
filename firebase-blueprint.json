@@ -1,0 +1,549 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile stored under /users/{uid}. Never stores passwords.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User's full display name."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique lowercase handle reserved atomically via /usernames/{username}."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Authenticated user email (owner-only PII)."
+        },
+        "profilePhotoURL": {
+          "type": "string",
+          "description": "Optional avatar URL or preset token."
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "inactive"],
+          "description": "Account lifecycle status."
+        },
+        "lastSeenVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Privacy visibility setting for Last Seen timestamp."
+        },
+        "onlineStatusVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Privacy visibility setting for live online indicator."
+        },
+        "profilePhotoVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Privacy visibility setting for profile picture."
+        },
+        "readReceiptsEnabled": {
+          "type": "boolean",
+          "description": "Whether outgoing read receipts (seen timestamps/status) are sent for incoming messages."
+        },
+        "notificationPreviewMode": {
+          "type": "string",
+          "enum": ["full", "sender_only", "hide_content", "disabled"],
+          "description": "Notification preview privacy preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable account creation server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Latest session activity server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["uid", "fullName", "username", "email", "accountStatus", "createdAt", "lastSeen"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Minimal non-PII user discovery and presence record used for Find People search and peer display in 1-to-1 chats.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique lowercase handle."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display full name."
+        },
+        "fullNameLower": {
+          "type": "string",
+          "description": "Lowercase full name for prefix search."
+        },
+        "profilePhotoURL": {
+          "type": "string",
+          "description": "Optional avatar URL or preset token."
+        },
+        "isOnline": {
+          "type": "boolean",
+          "description": "Whether the user currently has an active Messenger session (forced false when onlineStatusVisibility is nobody)."
+        },
+        "lastSeenVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Public directory projection of Last Seen privacy setting."
+        },
+        "onlineStatusVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Public directory projection of Online Status privacy setting."
+        },
+        "profilePhotoVisibility": {
+          "type": "string",
+          "enum": ["everyone", "nobody"],
+          "description": "Public directory projection of Profile Photo privacy setting."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Latest Messenger activity server timestamp set via FieldValue.serverTimestamp(); omitted when lastSeenVisibility is nobody."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["uid", "username", "fullName", "fullNameLower", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Atomic uniqueness lock mapping a lowercase username to its owner UID without exposing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 conversation between exactly two authenticated users with deterministic ID.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "description": "Deterministic sorted UID pair identifier (uidA_uidB)."
+        },
+        "participants": {
+          "type": "array",
+          "description": "Strictly two sorted distinct Firebase Auth UIDs."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the user who initiated the conversation."
+        },
+        "lastMessage": {
+          "type": "string",
+          "description": "Optional preview text of the latest message."
+        },
+        "lastMessageType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "voice"],
+          "description": "Optional media/message type of the latest message."
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "description": "Optional UID of the sender of the latest message."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp of the latest message."
+        },
+        "unreadCounts": {
+          "type": "object",
+          "description": "Map of participant UID to integer unread count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["conversationId", "participants", "createdBy", "unreadCounts", "createdAt", "updatedAt"]
+    },
+    "PrivateMessage": {
+      "title": "PrivateMessage",
+      "description": "Single 1-to-1 message with recipient-acknowledged delivery and read statuses.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "description": "Message document identifier (chronologically sortable descending ID)."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message sender."
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the other authorized conversation participant."
+        },
+        "participants": {
+          "type": "array",
+          "description": "Denormalized sorted pair of participant UIDs matching the parent conversation."
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "voice"],
+          "description": "Message content type."
+        },
+        "encryptionVersion": {
+          "type": "integer",
+          "description": "1 for client-side E2EE (X3DH + Double Ratchet + AES-256-GCM), 0 or omitted for legacy."
+        },
+        "ciphertext": {
+          "type": "string",
+          "description": "Recipient-encrypted AES-256-GCM JSON payload (base64)."
+        },
+        "senderSelfEnvelope": {
+          "type": "string",
+          "description": "Sender-device-wrapped copy of the JSON payload (base64) for own message history."
+        },
+        "e2eeHeader": {
+          "type": "object",
+          "description": "Public X3DH / Double Ratchet header metadata needed for recipient decryption."
+        },
+        "deviceEnvelopes": {
+          "type": "object",
+          "description": "Map keyed by uid:deviceId containing per-device encrypted envelopes for multi-device recipient & sender sibling delivery."
+        },
+        "text": {
+          "type": "string",
+          "description": "Optional legacy plaintext message body (forbidden when encryptionVersion == 1)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "seen"],
+          "description": "Authoritative server/recipient delivery & read receipt status."
+        },
+        "mediaURL": {
+          "type": "string",
+          "description": "Authenticated Firebase Storage download URL for image or video attachment."
+        },
+        "audioURL": {
+          "type": "string",
+          "description": "Authenticated Firebase Storage download URL for recorded voice message."
+        },
+        "thumbnailURL": {
+          "type": "string",
+          "description": "Authenticated Firebase Storage download URL for compressed image or video frame thumbnail."
+        },
+        "duration": {
+          "type": "integer",
+          "description": "Media duration in milliseconds for video (up to 60 min) or voice notes (up to 5 min / 300000 ms)."
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Sanitized media file name."
+        },
+        "fileSize": {
+          "type": "integer",
+          "description": "Media payload size in bytes."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Validated MIME type (e.g., image/jpeg, image/png, image/webp, video/mp4, video/webm, audio/mp4, audio/webm)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "deliveredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when recipient acknowledged delivery."
+        },
+        "seenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when recipient viewed the message."
+        },
+        "replyToMessageId": {
+          "type": "string",
+          "description": "Optional ID of the original message in the same conversation being replied to."
+        },
+        "replyToSenderId": {
+          "type": "string",
+          "description": "Optional UID of the sender of the original replied-to message."
+        },
+        "replyToMessageType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "voice"],
+          "description": "Optional type of the original replied-to message."
+        },
+        "replyToPreview": {
+          "type": "string",
+          "description": "Optional short safe preview snippet of the original message (never a raw private media URL)."
+        },
+        "deletedFor": {
+          "type": "array",
+          "description": "Optional list of participant UIDs who have hidden this message via Delete for Me."
+        },
+        "deletedForEveryone": {
+          "type": "boolean",
+          "description": "True when the sender deleted this message for both participants within the allowed window."
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set when the message was deleted for everyone."
+        }
+      },
+      "required": ["messageId", "conversationId", "senderId", "receiverId", "participants", "messageType", "status", "createdAt"]
+    },
+    "LockedChatRecord": {
+      "title": "LockedChatRecord",
+      "description": "Owner-only chat lock state under /users/{uid}/lockedChats/{conversationId}, enforced by Firestore Security Rules.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "description": "Locked 1-to-1 conversation identifier."
+        },
+        "lockedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when chat was locked."
+        },
+        "unlockedUntil": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional bounded lease timestamp (<= +15 minutes) allowing temporary reads while inside the unlocked vault."
+        }
+      },
+      "required": ["conversationId", "lockedAt"]
+    },
+    "DeviceSessionRecord": {
+      "title": "DeviceSessionRecord",
+      "description": "Active device session record under /users/{uid}/sessions/{sessionId} for remote sign-out management.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "Random installation-scoped session ID."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Associated E2EE device ID."
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Sanitized Android or Web device display label."
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["android_phone", "android_tablet", "web_app", "other"],
+          "description": "Device form factor category."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Client platform name."
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "description": "Short E2EE identity key fingerprint for this device."
+        },
+        "keyVersion": {
+          "type": "integer",
+          "description": "Latest E2EE key bundle version for this device."
+        },
+        "customNamed": {
+          "type": "boolean",
+          "description": "True when the user explicitly renamed this device."
+        },
+        "revoked": {
+          "type": "boolean",
+          "description": "When true, irreversibly terminates the active session on that device."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of session creation."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Latest activity timestamp."
+        }
+      },
+      "required": ["sessionId", "deviceLabel", "platform", "revoked", "createdAt", "lastActiveAt"]
+    },
+    "PublicKeyBundle": {
+      "title": "PublicKeyBundle",
+      "description": "User public E2EE X3DH key bundle stored under /publicKeys/{userId} and /publicKeys/{userId}/devices/{deviceId}. Never contains private keys.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "deviceType": { "type": "string", "enum": ["android_phone", "android_tablet", "web_app", "other"] },
+        "keyVersion": { "type": "integer" },
+        "identityKey": { "type": "string" },
+        "signingPublicKey": { "type": "string" },
+        "signedPreKeyId": { "type": "integer" },
+        "signedPreKeyPublic": { "type": "string" },
+        "signedPreKeySignature": { "type": "string" },
+        "oneTimePreKeys": { "type": "object" },
+        "revoked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "deviceId", "keyVersion", "identityKey", "signingPublicKey", "signedPreKeyId", "signedPreKeyPublic", "signedPreKeySignature", "oneTimePreKeys", "updatedAt"]
+    },
+    "CloudBackupConfig": {
+      "title": "CloudBackupConfig",
+      "description": "Owner-only encrypted backup configuration and status summary under /users/{userId}/backupConfig/state.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "autoBackupEnabled": { "type": "boolean" },
+        "schemaVersion": { "type": "integer" },
+        "activeBackupId": { "type": "string" },
+        "lastBackupStatus": { "type": "string", "enum": ["idle", "in_progress", "completed", "interrupted", "failed"] },
+        "lastBackupSizeBytes": { "type": "integer" },
+        "lastBackupMessageCount": { "type": "integer" },
+        "lastBackupConversationCount": { "type": "integer" },
+        "lastBackupMediaRefCount": { "type": "integer" },
+        "lastErrorMessage": { "type": "string" },
+        "lastBackupAt": { "type": "string", "format": "date-time" },
+        "lastAttemptAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "autoBackupEnabled", "schemaVersion", "lastBackupStatus", "lastBackupSizeBytes", "lastBackupMessageCount", "lastBackupConversationCount", "lastBackupMediaRefCount", "updatedAt"]
+    },
+    "CloudBackupManifest": {
+      "title": "CloudBackupManifest",
+      "description": "Owner-only encrypted cloud backup snapshot manifest under /users/{userId}/backups/{backupId}. Stores wrapped master key and integrity hashes; never plaintext passphrases or messages.",
+      "type": "object",
+      "properties": {
+        "backupId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "schemaVersion": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed", "interrupted", "failed"] },
+        "encryptionAlgorithm": { "type": "string" },
+        "wrappedMasterKeyBase64": { "type": "string" },
+        "kdfSaltBase64": { "type": "string" },
+        "kdfIterations": { "type": "integer" },
+        "archiveSha256Base64": { "type": "string" },
+        "expectedChunks": { "type": "integer" },
+        "uploadedChunks": { "type": "integer" },
+        "totalSizeBytes": { "type": "integer" },
+        "plaintextJsonBytes": { "type": "integer" },
+        "conversationCount": { "type": "integer" },
+        "messageCount": { "type": "integer" },
+        "mediaRefCount": { "type": "integer" },
+        "sourceDeviceId": { "type": "string" },
+        "sourceDeviceName": { "type": "string" },
+        "includesEncryptedPayloads": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["backupId", "ownerUid", "schemaVersion", "status", "encryptionAlgorithm", "wrappedMasterKeyBase64", "kdfSaltBase64", "kdfIterations", "archiveSha256Base64", "expectedChunks", "uploadedChunks", "totalSizeBytes", "plaintextJsonBytes", "conversationCount", "messageCount", "mediaRefCount", "sourceDeviceId", "sourceDeviceName", "includesEncryptedPayloads", "createdAt", "updatedAt"]
+    },
+    "CloudBackupChunk": {
+      "title": "CloudBackupChunk",
+      "description": "Authenticated AES-256-GCM encrypted backup slice under /users/{userId}/backups/{backupId}/chunks/{chunkId}.",
+      "type": "object",
+      "properties": {
+        "chunkId": { "type": "string" },
+        "backupId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "chunkIndex": { "type": "integer" },
+        "totalChunks": { "type": "integer" },
+        "ciphertextBase64": { "type": "string" },
+        "chunkSha256Base64": { "type": "string" },
+        "cipherByteLength": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chunkId", "backupId", "ownerUid", "chunkIndex", "totalChunks", "ciphertextBase64", "chunkSha256Base64", "cipherByteLength", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by owner UID."
+    },
+    "/users/{userId}/lockedChats/{conversationId}": {
+      "schema": { "$ref": "#/entities/LockedChatRecord" },
+      "description": "Owner-only locked conversation vault records."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/DeviceSessionRecord" },
+      "description": "Owner-only active device sessions for remote revocation and device management."
+    },
+    "/users/{userId}/backupConfig/{configDocId}": {
+      "schema": { "$ref": "#/entities/CloudBackupConfig" },
+      "description": "Owner-only encrypted backup schedule preferences and summary."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/CloudBackupManifest" },
+      "description": "Owner-only encrypted backup snapshot manifest."
+    },
+    "/users/{userId}/backups/{backupId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/CloudBackupChunk" },
+      "description": "Owner-only encrypted backup archive chunks."
+    },
+    "/userDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Non-PII discovery and presence index for Find People search and peer display."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Atomic unique username reservation index without public PII."
+    },
+    "/publicKeys/{userId}": {
+      "schema": { "$ref": "#/entities/PublicKeyBundle" },
+      "description": "Primary public E2EE X3DH identity, signed prekey, and one-time prekey bundle."
+    },
+    "/publicKeys/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/PublicKeyBundle" },
+      "description": "Per-device public E2EE key bundles enabling multi-device encryption fan-out and individual key revocation."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 conversations restricted to the two participant UIDs."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/PrivateMessage" },
+      "description": "Private 1-to-1 messages inside a conversation, secured via senderId, receiverId, denormalized participants, and status transition rules."
+    }
+  }
+}

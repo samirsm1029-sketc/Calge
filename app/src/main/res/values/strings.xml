@@ -1,0 +1,401 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="calc_display_cd">Calculator display</string>
+    <string name="calc_expression_cd">Current calculation expression</string>
+    <string name="calc_ac">AC</string>
+    <string name="calc_delete">Delete last character</string>
+    <string name="calc_divide">Divide</string>
+    <string name="calc_multiply">Multiply</string>
+    <string name="calc_subtract">Subtract</string>
+    <string name="calc_add">Add</string>
+    <string name="calc_equals">Equals</string>
+    <string name="calc_decimal">Decimal point</string>
+    <string name="calc_error_div_zero">Cannot divide by 0</string>
+    <string name="calc_error_invalid">Invalid expression</string>
+
+    <string name="messenger_title">Messenger</string>
+    <string name="messenger_auth_headline">Sign in to continue</string>
+    <string name="messenger_auth_body">Your private account and conversations are protected by Firebase Authentication and Cloud Firestore Security Rules.</string>
+    <string name="messenger_auth_console_note">Protected by Google Sign-In, Firebase Authentication, and device-bound encryption keys in Android Keystore.</string>
+    <string name="messenger_sign_in_google">Sign in with Google</string>
+    <string name="messenger_signing_in">Signing in…</string>
+    <string name="messenger_back_to_calc">Return to Calculator</string>
+    <string name="messenger_lock_vault">Lock</string>
+    <string name="messenger_sign_out">Sign out</string>
+
+    <string name="register_headline">Complete your profile</string>
+    <string name="register_body">Choose a unique username for your private account. Only your display name, username, and avatar are searchable by other signed-in users.</string>
+    <string name="register_full_name_label">Full Name</string>
+    <string name="register_username_label">Unique Username</string>
+    <string name="register_username_hint">3–24 chars: lowercase letters, numbers, underscores</string>
+    <string name="register_email_label">Verified Email</string>
+    <string name="register_submit_button">Create Private Profile</string>
+    <string name="register_submitting">Creating profile…</string>
+
+    <string name="messenger_conversations_empty_title">No private conversations yet</string>
+    <string name="messenger_conversations_empty_body">Find a registered user by username or name to start a private one-to-one conversation.</string>
+    <string name="messenger_find_people">Find People</string>
+    <string name="messenger_profile_settings">Profile &amp; Settings</string>
+    <string name="messenger_you_prefix">You: %1$s</string>
+    <string name="messenger_no_messages_yet">No messages yet — say hello</string>
+    <string name="messenger_retry">Retry</string>
+
+    <string name="find_people_title">Find People</string>
+    <string name="find_people_search_label">Search by username or full name</string>
+    <string name="find_people_search_placeholder">e.g. alex_dev or Alex Mercer</string>
+    <string name="find_people_clear_cd">Clear search</string>
+    <string name="find_people_start_chat">Start Chat</string>
+    <string name="find_people_empty_title">Discover registered users</string>
+    <string name="find_people_empty_body">Enter an exact username, username prefix, or full name to locate someone for a private one-to-one conversation.</string>
+    <string name="find_people_no_results">No registered users match \"%1$s\".</string>
+    <string name="find_people_back_cd">Back to Messenger</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_back_cd">Back to Messenger</string>
+    <string name="profile_full_name_label">Full Name</string>
+    <string name="profile_username_label">Username</string>
+    <string name="profile_email_label">Email Address</string>
+    <string name="profile_joined_label">Member Since</string>
+    <string name="profile_avatar_presets_label">Avatar Style</string>
+    <string name="profile_photo_url_label">Profile Photo URL (optional)</string>
+    <string name="profile_photo_url_hint">Paste an https:// image URL or choose a color badge above</string>
+    <string name="profile_clear_photo">Clear</string>
+    <string name="profile_save_button">Save Profile</string>
+    <string name="profile_saving">Saving…</string>
+    <string name="profile_saved_message">Profile updated</string>
+    <string name="profile_logout_button">Log Out</string>
+
+    <string name="chat_back_cd">Back to Messenger</string>
+    <string name="chat_1on1_badge">1-to-1 Private</string>
+    <string name="chat_status_online">Online</string>
+    <string name="chat_status_last_seen">Last seen %1$s</string>
+    <string name="chat_empty_title">Start your private conversation</string>
+    <string name="chat_empty_body">Messages sent here are visible only to you and %1$s.</string>
+    <string name="chat_message_placeholder">Write a message…</string>
+    <string name="chat_send_cd">Send message</string>
+    <string name="chat_attach_cd">Attach photo or video</string>
+    <string name="chat_voice_note_cd">Record voice message (hold or tap)</string>
+    <string name="chat_load_older">Load older messages</string>
+    <string name="chat_loading_older">Loading older messages…</string>
+    <string name="chat_date_today">Today</string>
+    <string name="chat_date_yesterday">Yesterday</string>
+    <string name="chat_status_sending">Sending…</string>
+    <string name="chat_status_sent_cd">Sent</string>
+    <string name="chat_status_delivered_cd">Delivered</string>
+    <string name="chat_status_seen_cd">Seen</string>
+    <string name="chat_failed_tap_retry">Failed to send • Tap to retry</string>
+
+    <string name="chat_attach_sheet_title">Share media</string>
+    <string name="chat_attach_photos_title">Photos</string>
+    <string name="chat_attach_photos_subtitle">JPG, PNG, WebP • Max 10 MB</string>
+    <string name="chat_attach_videos_title">Videos</string>
+    <string name="chat_attach_videos_subtitle">MP4, WebM • Max 50 MB</string>
+    <string name="chat_media_staging">Preparing attachment…</string>
+
+    <string name="chat_preview_photo_title">Send Photo</string>
+    <string name="chat_preview_video_title">Send Video</string>
+    <string name="chat_preview_caption_placeholder">Add a caption (optional)…</string>
+    <string name="chat_preview_cancel">Cancel</string>
+    <string name="chat_preview_send">Send</string>
+
+    <string name="chat_media_photo_label">Photo</string>
+    <string name="chat_media_video_label">Video</string>
+    <string name="chat_media_uploading">Uploading %1$d%%</string>
+    <string name="chat_media_upload_failed">Upload failed</string>
+    <string name="chat_media_open_photo_cd">Open photo in full screen</string>
+    <string name="chat_media_play_video_cd">Play video</string>
+
+    <string name="viewer_close_cd">Close viewer</string>
+    <string name="viewer_save_image">Save</string>
+    <string name="viewer_saving_image">Saving…</string>
+    <string name="viewer_saved_image">Saved to Pictures</string>
+    <string name="viewer_image_error">Unable to load image.</string>
+    <string name="viewer_video_error">Unable to play video.</string>
+    <string name="viewer_retry">Retry</string>
+
+    <string name="voice_slide_cancel_hint">Release to preview • Slide left to cancel</string>
+    <string name="voice_cancel_cd">Cancel recording</string>
+    <string name="voice_stop_cd">Stop recording</string>
+    <string name="voice_preview_label">Voice preview</string>
+    <string name="voice_preview_delete_cd">Delete voice recording</string>
+    <string name="voice_preview_send_cd">Send voice message</string>
+    <string name="voice_play_cd">Play voice message</string>
+    <string name="voice_pause_cd">Pause voice message</string>
+    <string name="voice_retry_play_cd">Retry loading voice message</string>
+    <string name="voice_message_label">Voice message</string>
+    <string name="voice_permission_title">Microphone access</string>
+    <string name="voice_permission_rationale">Calculator uses your microphone only when you record a private voice note. Audio is never recorded in the background and stays inside this 1-to-1 chat.</string>
+    <string name="voice_permission_denied_note">Microphone permission is turned off. Enable Microphone access in App Settings to record voice notes.</string>
+    <string name="voice_permission_allow">Allow Microphone</string>
+    <string name="voice_permission_settings">Open Settings</string>
+    <string name="voice_permission_not_now">Not now</string>
+
+    <string name="chat_selection_count">%1$d selected</string>
+    <string name="chat_selection_close_cd">Cancel selection</string>
+    <string name="chat_action_reply">Reply</string>
+    <string name="chat_action_copy">Copy</string>
+    <string name="chat_action_delete">Delete</string>
+    <string name="chat_action_details">Message Details</string>
+    <string name="chat_action_select_more">Select Multiple</string>
+    <string name="chat_replying_to">Replying to %1$s</string>
+    <string name="chat_reply_cancel_cd">Cancel reply</string>
+    <string name="chat_reply_original_deleted">Original message was deleted</string>
+    <string name="chat_reply_original_unavailable">Original message is no longer available</string>
+    <string name="chat_reply_jump_cd">Jump to original message</string>
+    <string name="chat_copied_clipboard">Copied to clipboard</string>
+    <string name="chat_message_deleted_placeholder">This message was deleted</string>
+    <string name="chat_delete_dialog_title">Delete message?</string>
+    <string name="chat_delete_dialog_multi_title">Delete %1$d messages?</string>
+    <string name="chat_delete_for_me">Delete for Me</string>
+    <string name="chat_delete_for_everyone">Delete for Everyone</string>
+    <string name="chat_delete_for_me_desc">Removes selected messages from your view only. The other participant can still see them.</string>
+    <string name="chat_delete_for_everyone_desc">Removes this message for both participants (available within 15 minutes of sending).</string>
+    <string name="chat_delete_cancel">Cancel</string>
+    <string name="chat_details_title">Message Details</string>
+    <string name="chat_details_type">Message type</string>
+    <string name="chat_details_sender">Sender</string>
+    <string name="chat_details_status">Delivery status</string>
+    <string name="chat_details_sent_at">Sent</string>
+    <string name="chat_details_delivered_at">Delivered</string>
+    <string name="chat_details_seen_at">Seen</string>
+    <string name="chat_details_duration">Duration</string>
+    <string name="chat_details_size">File size</string>
+    <string name="chat_details_close_cd">Close message details</string>
+
+    <string name="chat_status_offline">Offline</string>
+    <string name="chat_status_offline_last_seen">Offline • Last seen %1$s</string>
+
+    <string name="privacy_section_title">Privacy Settings</string>
+    <string name="privacy_section_subtitle">Control what other registered users can see and whether read receipts are sent.</string>
+    <string name="privacy_last_seen_label">Last Seen Visibility</string>
+    <string name="privacy_online_status_label">Online Status Visibility</string>
+    <string name="privacy_profile_photo_label">Profile Photo Visibility</string>
+    <string name="privacy_read_receipts_label">Read Receipts</string>
+    <string name="privacy_read_receipts_desc">When off, opening chats will not mark incoming messages as seen.</string>
+    <string name="privacy_option_everyone">Everyone</string>
+    <string name="privacy_option_nobody">Nobody</string>
+    <string name="privacy_saving">Saving privacy settings…</string>
+
+    <string name="security_section_title">Account Security</string>
+    <string name="security_auth_status_label">Sign-In Protection</string>
+    <string name="security_auth_status_value">Verified Google Account</string>
+    <string name="security_last_verified_label">Last Session Sign-In</string>
+    <string name="security_reauth_button">Verify Identity Now</string>
+    <string name="security_reauth_verifying">Verifying identity…</string>
+    <string name="security_reauth_success">Identity re-verified with Google</string>
+    <string name="security_password_reset_button">Password &amp; Account Recovery</string>
+    <string name="security_password_dialog_title">Password &amp; Session Security</string>
+    <string name="security_password_dialog_body">Calculator Messenger never stores passwords in Firestore or on your device. Sign-in, password reset, and two-step verification are protected directly by your linked Google Account.\n\nIf you suspect unauthorized access, open your Google Account security settings to reset your password and revoke active devices, then tap Log Out below.</string>
+    <string name="security_password_dialog_ok">Got it</string>
+    <string name="security_reauth_gate_title">Verify identity to change privacy</string>
+    <string name="security_reauth_gate_body">For your protection, confirm your Google Account before updating privacy settings.</string>
+    <string name="security_reauth_gate_confirm">Verify &amp; Apply</string>
+
+    <string name="app_lock_title">App Lock &amp; Screen Privacy</string>
+    <string name="app_lock_subtitle">Protect Messenger behind a local Keystore-backed PIN or biometric check.</string>
+    <string name="app_lock_enable_label">Require PIN to open Messenger</string>
+    <string name="app_lock_enable_desc">Locks conversations automatically after inactivity or returning from Calculator.</string>
+    <string name="app_lock_change_pin">Change PIN</string>
+    <string name="app_lock_biometric_label">Biometric Unlock</string>
+    <string name="app_lock_biometric_desc">Use fingerprint or face unlock alongside your PIN.</string>
+    <string name="app_lock_biometric_none_enrolled">No biometrics enrolled in Android Settings.</string>
+    <string name="app_lock_biometric_unavailable">Biometric hardware is unavailable on this device.</string>
+    <string name="app_lock_timeout_label">Auto-lock after inactivity</string>
+    <string name="app_lock_gate_title">Messenger Locked</string>
+    <string name="app_lock_gate_subtitle">Enter your 4–8 digit PIN or verify biometrics to continue.</string>
+    <string name="app_lock_pin_label">Vault PIN</string>
+    <string name="app_lock_verify_pin">Unlock</string>
+    <string name="app_lock_use_biometric">Use Biometrics</string>
+    <string name="app_lock_wrong_pin">Incorrect PIN. %1$d attempts remaining.</string>
+    <string name="app_lock_locked_out">Too many failed attempts. Try again in %1$ds.</string>
+    <string name="app_lock_return_calc">Return to Calculator</string>
+
+    <string name="pin_setup_title">Set App Lock PIN</string>
+    <string name="pin_change_title">Change App Lock PIN</string>
+    <string name="pin_setup_body">Choose a 4–8 digit numeric PIN. Only a salted cryptographic hash is stored in Android Keystore-encrypted storage.</string>
+    <string name="pin_setup_new_label">Enter PIN (4–8 digits)</string>
+    <string name="pin_setup_confirm_label">Confirm PIN</string>
+    <string name="pin_setup_biometric_toggle">Also allow biometric unlock</string>
+    <string name="pin_setup_mismatch">PIN entries do not match.</string>
+    <string name="pin_setup_save">Save PIN</string>
+    <string name="pin_verify_title">Verify PIN or Biometrics</string>
+    <string name="pin_verify_locked_chats_body">Authenticate to access your Locked Chats vault.</string>
+    <string name="pin_verify_disable_lock_body">Authenticate to turn off App Lock.</string>
+    <string name="pin_verify_chat_lock_body">Authenticate to open or change lock on this conversation.</string>
+
+    <string name="locked_chats_banner_title">Locked Chats</string>
+    <string name="locked_chats_banner_count">%1$d protected conversation(s)</string>
+    <string name="locked_chats_screen_title">Locked Chats</string>
+    <string name="locked_chats_back_cd">Back to Inbox</string>
+    <string name="locked_chats_info_banner">Locked chats stay hidden from your main inbox and require authentication to read messages on the server.</string>
+    <string name="locked_chats_empty_title">No locked conversations</string>
+    <string name="locked_chats_empty_body">Open any conversation and tap the lock icon in the top bar to move it here.</string>
+    <string name="locked_chats_unlock_action">Unlock</string>
+    <string name="locked_chats_lock_cd">Lock conversation</string>
+    <string name="locked_chats_unlock_cd">Unlock conversation</string>
+    <string name="locked_chats_hidden_preview">Locked conversation</string>
+
+    <string name="screenshot_privacy_label">Block Screenshots &amp; Recents Preview</string>
+    <string name="screenshot_privacy_desc">Applies Android FLAG_SECURE across protected Messenger screens and media viewers.</string>
+    <string name="screenshot_privacy_limitation">Platform note: FLAG_SECURE blocks OS screenshots, screen recording, and task-switcher thumbnails on Android devices, but cannot prevent external cameras or web browser captures if accessed outside Android.</string>
+
+    <string name="notification_privacy_title">Notification &amp; Alert Privacy</string>
+    <string name="notification_privacy_subtitle">Choose what appears in message alerts and inbox previews. Locked chats always hide content.</string>
+    <string name="notification_mode_full">Show full message</string>
+    <string name="notification_mode_sender_only">Show sender name only</string>
+    <string name="notification_mode_hide_content">Hide message content</string>
+    <string name="notification_mode_disabled">Disable message previews</string>
+    <string name="notification_preview_sample_label">Sample preview: %1$s</string>
+    <string name="notification_banner_dismiss_cd">Dismiss alert</string>
+
+    <string name="sessions_section_title">Active Sessions</string>
+    <string name="sessions_this_device">This device</string>
+    <string name="sessions_revoked_status">Revoked</string>
+    <string name="sessions_revoke_button">Revoke</string>
+    <string name="sessions_revoke_all_other">Sign out all other devices</string>
+
+    <string name="delete_account_button">Delete Account &amp; Data</string>
+    <string name="delete_account_dialog_title">Delete Account Forever?</string>
+    <string name="delete_account_retention_summary">Retention &amp; deletion policy:\n• Immediately removes your profile, directory listing, username reservation, locked chat records, active sessions, profile photos, and local Keystore vault.\n• Existing 1-to-1 conversation history visible to your contacts remains in those conversations unless deleted by senders within the deletion window.</string>
+    <string name="delete_account_confirm_label">Type DELETE to confirm</string>
+    <string name="delete_account_confirm_button">Verify &amp; Delete Forever</string>
+    <string name="delete_account_deleting">Deleting account…</string>
+
+    <string name="e2ee_verify_cd">Verify encryption security code</string>
+    <string name="e2ee_badge_encrypted">End-to-End Encrypted</string>
+    <string name="e2ee_badge_legacy">Unencrypted legacy</string>
+    <string name="e2ee_decrypting_media">Decrypting media…</string>
+    <string name="e2ee_media_decrypt_failed">Unable to decrypt attachment</string>
+    <string name="e2ee_message_decrypt_failed">Unable to decrypt this message on this device.</string>
+    <string name="e2ee_reset_session_retry">Reset session &amp; retry</string>
+    <string name="e2ee_key_changed_banner">Security code with %1$s changed (new key v%2$d). Tap to verify.</string>
+    <string name="e2ee_key_changed_dismiss">Dismiss</string>
+
+    <string name="e2ee_dialog_title">Encryption Safety Number</string>
+    <string name="e2ee_dialog_verified_badge">Verified Contact</string>
+    <string name="e2ee_dialog_unverified_badge">Not Yet Verified</string>
+    <string name="e2ee_dialog_body">Compare this 60-digit safety number with %1$s in person or on another trusted channel to confirm end-to-end encryption.</string>
+    <string name="e2ee_dialog_unavailable">Waiting for peer public encryption key bundle…</string>
+    <string name="e2ee_dialog_own_fingerprint">Your Key Fingerprint</string>
+    <string name="e2ee_dialog_peer_fingerprint">Contact Key Fingerprint</string>
+    <string name="e2ee_dialog_mark_verified">Mark as Verified</string>
+    <string name="e2ee_dialog_unmark_verified">Clear Verification</string>
+    <string name="e2ee_dialog_reset_session">Reset Encryption Session</string>
+    <string name="e2ee_dialog_close">Close</string>
+
+    <string name="chat_details_encryption">Encryption</string>
+    <string name="chat_details_encryption_e2ee">End-to-End Encrypted (X3DH + Double Ratchet + AES-256-GCM)</string>
+    <string name="chat_details_encryption_legacy">Unencrypted Legacy Message</string>
+
+    <string name="e2ee_keys_section_title">End-to-End Encryption Keys</string>
+    <string name="e2ee_keys_device_id">Device ID</string>
+    <string name="e2ee_keys_fingerprint">Identity Key Fingerprint</string>
+    <string name="e2ee_keys_version">Key Bundle Version</string>
+    <string name="e2ee_keys_rotate_button">Rotate Encryption Keys</string>
+    <string name="e2ee_keys_rotating">Rotating keys…</string>
+    <string name="e2ee_keys_clear_data_warning">Private keys are stored only in Android Keystore on this device and are never uploaded to Firebase. Reinstalling or clearing app data permanently erases local keys and access to past encrypted messages.</string>
+
+    <string name="device_mgmt_title">Authorized Devices</string>
+    <string name="device_mgmt_back_cd">Back to Profile</string>
+    <string name="device_mgmt_open_button">Manage Authorized Devices</string>
+    <string name="device_mgmt_open_subtitle">%1$d active device(s) synced with this account</string>
+    <string name="device_mgmt_summary_title">Multi-Device Sync</string>
+    <string name="device_mgmt_active_count">%1$d active device(s)</string>
+    <string name="device_mgmt_sync_online">Online • Real-time sync active</string>
+    <string name="device_mgmt_sync_offline">Offline • Outgoing messages queued locally</string>
+    <string name="device_mgmt_limitation_note">Signing out or removing a device immediately revokes its session and E2EE device key in Messenger. Complete revocation of Google OAuth refresh tokens requires server-side session revocation.</string>
+    <string name="device_mgmt_type_phone">Android Phone</string>
+    <string name="device_mgmt_type_tablet">Android Tablet</string>
+    <string name="device_mgmt_type_web">Web Application</string>
+    <string name="device_mgmt_type_other">Device</string>
+    <string name="device_mgmt_status_active">Active</string>
+    <string name="device_mgmt_registered_at">Registered: %1$s</string>
+    <string name="device_mgmt_last_active_at">Last active: %1$s</string>
+    <string name="device_mgmt_e2ee_key">E2EE Key: %1$s (v%2$d)</string>
+    <string name="device_mgmt_device_id">Device ID: %1$s</string>
+    <string name="device_mgmt_rename_button">Rename</string>
+    <string name="device_mgmt_remove_button">Remove Device</string>
+    <string name="device_mgmt_rename_title">Rename Device</string>
+    <string name="device_mgmt_rename_label">Device name</string>
+    <string name="device_mgmt_rename_hint">2–50 characters (for example, Pixel Work Phone)</string>
+    <string name="device_mgmt_rename_save">Save Name</string>
+    <string name="device_mgmt_remove_title">Remove Authorized Device?</string>
+    <string name="device_mgmt_remove_body">Removing \"%1$s\" revokes its Messenger session and public encryption key bundle so future messages will no longer be encrypted for it.</string>
+    <string name="device_mgmt_remove_confirm">Verify &amp; Remove</string>
+    <string name="device_mgmt_revoke_others_title">Sign Out All Other Devices?</string>
+    <string name="device_mgmt_revoke_others_body">All other active sessions and device encryption keys will be revoked immediately. Only this device will remain authorized.</string>
+    <string name="device_mgmt_revoke_others_confirm">Verify &amp; Sign Out Others</string>
+    <string name="device_mgmt_empty">No authorized devices recorded yet for this account.</string>
+    <string name="device_mgmt_reauth_body">Verify your Google account to manage or revoke authorized devices.</string>
+
+    <string name="offline_banner_inbox">You are offline. Showing cached chats — changes sync automatically when reconnected.</string>
+    <string name="offline_banner_chat_offline">Offline • %1$d encrypted message(s) queued to send on reconnect</string>
+    <string name="offline_banner_chat_offline_empty">Offline • New messages will queue encrypted locally and send automatically</string>
+    <string name="offline_banner_chat_syncing">Syncing %1$d queued encrypted message(s)…</string>
+
+    <string name="e2ee_dialog_own_devices_header">Your Authorized Devices (%1$d)</string>
+    <string name="e2ee_dialog_peer_devices_header">Contact Authorized Devices (%1$d)</string>
+
+    <string name="backup_mgmt_open_button">Encrypted Cloud Backup</string>
+    <string name="backup_mgmt_open_subtitle_never">Not backed up yet • Zero-knowledge AES-256-GCM</string>
+    <string name="backup_mgmt_open_subtitle_last">Last backup: %1$s (%2$s)</string>
+    <string name="backup_mgmt_title">Encrypted Backup</string>
+    <string name="backup_mgmt_back_cd">Back to Profile</string>
+
+    <string name="backup_status_card_title">Cloud Backup Status</string>
+    <string name="backup_status_idle">Ready — no active backup</string>
+    <string name="backup_status_in_progress">Backup in progress…</string>
+    <string name="backup_status_completed">Verified &amp; encrypted</string>
+    <string name="backup_status_interrupted">Previous attempt interrupted</string>
+    <string name="backup_status_failed">Last attempt failed</string>
+    <string name="backup_last_success_label">Last successful backup</string>
+    <string name="backup_last_success_never">Never</string>
+    <string name="backup_size_label">Encrypted archive size</string>
+    <string name="backup_counts_label">Backed up items</string>
+    <string name="backup_counts_value">%1$d chats • %2$d messages • %3$d media refs</string>
+    <string name="backup_device_label">Source device</string>
+    <string name="backup_schema_label">Schema &amp; cipher</string>
+
+    <string name="backup_auto_toggle_label">Automatic Cloud Backup</string>
+    <string name="backup_auto_toggle_desc">Automatically encrypts and syncs new messages, settings, and privacy preferences when online and unlocked.</string>
+    <string name="backup_passphrase_setup_button">Set Recovery Passphrase</string>
+    <string name="backup_passphrase_change_button">Change Recovery Passphrase</string>
+    <string name="backup_passphrase_configured_badge">Recovery passphrase configured</string>
+    <string name="backup_passphrase_missing_badge">Passphrase required before backing up</string>
+
+    <string name="backup_now_button">Back Up Now</string>
+    <string name="backup_restore_button">Restore from Backup</string>
+    <string name="backup_delete_button">Delete Cloud Backups</string>
+
+    <string name="backup_checkpoint_title">Interrupted Restoration Detected</string>
+    <string name="backup_checkpoint_body">A previous restore for backup %1$s was interrupted (%2$d/%3$d messages verified). Resume safely without creating duplicates.</string>
+    <string name="backup_checkpoint_resume">Resume Restore</string>
+    <string name="backup_checkpoint_discard">Discard</string>
+
+    <string name="backup_passphrase_dialog_title">Recovery Passphrase</string>
+    <string name="backup_passphrase_dialog_change_title">Change Recovery Passphrase</string>
+    <string name="backup_passphrase_dialog_body">Your backup is compressed and encrypted on this device before upload using AES-256-GCM wrapped with PBKDF2-HMAC-SHA256 (210,000 rounds).\n\nYour passphrase is NEVER sent to Firebase. If you lose it, encrypted backups cannot be recovered.</string>
+    <string name="backup_passphrase_input_label">Recovery passphrase (min 8 chars)</string>
+    <string name="backup_passphrase_confirm_label">Confirm recovery passphrase</string>
+    <string name="backup_passphrase_generate_button">Generate Strong Recovery Key</string>
+    <string name="backup_passphrase_copy_button">Copy Key</string>
+    <string name="backup_passphrase_copied">Recovery key copied to clipboard</string>
+    <string name="backup_passphrase_save_button">Save Passphrase</string>
+
+    <string name="backup_restore_dialog_title">Decrypt Cloud Backup</string>
+    <string name="backup_restore_dialog_body">Enter the recovery passphrase used when this backup was created. Your decrypted archive will be verified with SHA-256 before any local or profile changes are applied.</string>
+    <string name="backup_restore_passphrase_label">Recovery passphrase</string>
+    <string name="backup_restore_decrypt_button">Verify &amp; Preview</string>
+
+    <string name="backup_confirm_restore_title">Confirm Data Restoration</string>
+    <string name="backup_confirm_restore_body">Backup from %1$s (%2$s):\n• %3$d conversation(s)\n• %4$d message(s) in chronological order\n• %5$d media reference(s) &amp; decryption keys\n• Profile name, privacy settings &amp; lock preferences\n\nExisting messages in live chats are preserved without duplicates. Profile and privacy preferences will be restored to match this backup.</string>
+    <string name="backup_confirm_restore_proceed">Confirm &amp; Restore</string>
+
+    <string name="backup_delete_dialog_title">Delete All Cloud Backups?</string>
+    <string name="backup_delete_dialog_body">Permanently removes your encrypted backup manifests, chunks, and automatic backup configuration from Firebase, and clears your local backup master key. Live conversations are unaffected.</string>
+    <string name="backup_delete_confirm_input_label">Type DELETE to confirm</string>
+    <string name="backup_delete_confirm_button">Verify &amp; Delete Backups</string>
+
+    <string name="backup_disclosure_title">What Is Encrypted &amp; Limitations</string>
+    <string name="backup_disclosure_body">• Client-side encrypted (AES-256-GCM): message text, reply previews, timestamps, profile/privacy settings, locked chat IDs, media URL references, and per-file media decryption keys/hashes.\n• Never uploaded in plaintext: your recovery passphrase, unwrapped backup master key, and device E2EE private keys stay off Firebase.\n• Media efficiency: photos, videos, and voice files are NOT duplicated into the backup; media references restore cleanly as long as the original encrypted media object remains intact.\n• Metadata visible to your authorized account: backup manifest timestamps, chunk count, and encrypted archive size.</string>
+</resources>

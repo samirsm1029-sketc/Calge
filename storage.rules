@@ -1,0 +1,139 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny catch-all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null && request.auth.uid.size() > 0;
+    }
+
+    function isValidId(id) {
+      return id.size() >= 1 &&
+             id.size() <= 260 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidFileName(fileName) {
+      return fileName.size() >= 1 &&
+             fileName.size() <= 200 &&
+             fileName.matches('^[a-zA-Z0-9._\\-]+$') &&
+             !fileName.matches('.*\\.\\..*');
+    }
+
+    function isConversationParticipant(conversationId) {
+      return isSignedIn() &&
+             isValidId(conversationId) &&
+             firestore.exists(/databases/ai-studio-android-calculat-04ded114-aa37-457b-9f28-56356325d93a/documents/conversations/$(conversationId)) &&
+             firestore.get(/databases/ai-studio-android-calculat-04ded114-aa37-457b-9f28-56356325d93a/documents/conversations/$(conversationId)).data.participants.size() == 2 &&
+             request.auth.uid in firestore.get(/databases/ai-studio-android-calculat-04ded114-aa37-457b-9f28-56356325d93a/documents/conversations/$(conversationId)).data.participants;
+    }
+
+    function canReadProfilePicture(userId) {
+      return isSignedIn() &&
+             isValidId(userId) &&
+             (
+               request.auth.uid == userId ||
+               (
+                 firestore.exists(/databases/ai-studio-android-calculat-04ded114-aa37-457b-9f28-56356325d93a/documents/userDirectory/$(userId)) &&
+                 firestore.get(/databases/ai-studio-android-calculat-04ded114-aa37-457b-9f28-56356325d93a/documents/userDirectory/$(userId)).data.get('profilePhotoVisibility', 'everyone') == 'everyone'
+               )
+             );
+    }
+
+    // Profile pictures: max 5 MB, JPG/JPEG/PNG/WebP, owner-managed & respects Profile Photo visibility
+    match /profilePictures/{userId}/{fileName} {
+      allow read: if isValidFileName(fileName) && canReadProfilePicture(userId);
+      allow create, update: if isSignedIn() &&
+                               isValidId(userId) &&
+                               request.auth.uid == userId &&
+                               isValidFileName(fileName) &&
+                               request.resource != null &&
+                               request.resource.size > 0 &&
+                               request.resource.size <= 5 * 1024 * 1024 &&
+                               request.resource.contentType != null &&
+                               request.resource.contentType.matches('^image/(jpeg|jpg|png|webp)$') &&
+                               request.resource.metadata != null &&
+                               request.resource.metadata['ownerId'] == request.auth.uid;
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidFileName(fileName);
+    }
+
+    // Conversation images & thumbnails: max 10 MB, JPG/JPEG/PNG/WebP, immutable
+    match /conversations/{conversationId}/images/{fileName} {
+      allow read: if isConversationParticipant(conversationId) && isValidFileName(fileName);
+      allow create: if isConversationParticipant(conversationId) &&
+                       isValidFileName(fileName) &&
+                       request.resource != null &&
+                       request.resource.size > 0 &&
+                       request.resource.size <= 10 * 1024 * 1024 &&
+                       request.resource.contentType != null &&
+                       request.resource.contentType.matches('^image/(jpeg|jpg|png|webp)$') &&
+                       request.resource.metadata != null &&
+                       request.resource.metadata['senderId'] == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Video thumbnails: max 2 MB, JPG/JPEG/PNG/WebP, immutable
+    match /conversations/{conversationId}/thumbnails/{fileName} {
+      allow read: if isConversationParticipant(conversationId) && isValidFileName(fileName);
+      allow create: if isConversationParticipant(conversationId) &&
+                       isValidFileName(fileName) &&
+                       request.resource != null &&
+                       request.resource.size > 0 &&
+                       request.resource.size <= 2 * 1024 * 1024 &&
+                       request.resource.contentType != null &&
+                       request.resource.contentType.matches('^image/(jpeg|jpg|png|webp)$') &&
+                       request.resource.metadata != null &&
+                       request.resource.metadata['senderId'] == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Videos: max 50 MB, MP4/WebM, immutable
+    match /conversations/{conversationId}/videos/{fileName} {
+      allow read: if isConversationParticipant(conversationId) && isValidFileName(fileName);
+      allow create: if isConversationParticipant(conversationId) &&
+                       isValidFileName(fileName) &&
+                       request.resource != null &&
+                       request.resource.size > 0 &&
+                       request.resource.size <= 50 * 1024 * 1024 &&
+                       request.resource.contentType != null &&
+                       request.resource.contentType.matches('^video/(mp4|webm)$') &&
+                       request.resource.metadata != null &&
+                       request.resource.metadata['senderId'] == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Voice messages: max 20 MB, WebM/MP4/M4A/AAC/OGG/3GPP, immutable
+    match /conversations/{conversationId}/voice/{fileName} {
+      allow read: if isConversationParticipant(conversationId) && isValidFileName(fileName);
+      allow create: if isConversationParticipant(conversationId) &&
+                       isValidFileName(fileName) &&
+                       request.resource != null &&
+                       request.resource.size > 0 &&
+                       request.resource.size <= 20 * 1024 * 1024 &&
+                       request.resource.contentType != null &&
+                       request.resource.contentType.matches('^audio/(webm|mp4|m4a|aac|ogg|3gpp)$') &&
+                       request.resource.metadata != null &&
+                       request.resource.metadata['senderId'] == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Phase 14 E2EE encrypted media/voice/thumbnail blobs: application/octet-stream, max 55 MB, immutable
+    match /conversations/{conversationId}/encrypted/{fileName} {
+      allow read: if isConversationParticipant(conversationId) && isValidFileName(fileName);
+      allow create: if isConversationParticipant(conversationId) &&
+                       isValidFileName(fileName) &&
+                       request.resource != null &&
+                       request.resource.size > 0 &&
+                       request.resource.size <= 55 * 1024 * 1024 &&
+                       request.resource.contentType != null &&
+                       request.resource.contentType == 'application/octet-stream' &&
+                       request.resource.metadata != null &&
+                       request.resource.metadata['senderId'] == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}
